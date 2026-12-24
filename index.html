@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Awareness Training | CodeAlpha</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">🛡️</span>
+        <div>
+          <h1>PhishGuard Academy</h1>
+          <p class="subtitle">CodeAlpha Cyber Security Awareness Module</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#fundamentals">Fundamentals</a>
+        <a href="#email-lab">Email Lab</a>
+        <a href="#urls">Fake Websites</a>
+        <a href="#social-eng">Social Engineering</a>
+        <a href="#prevention">Prevention</a>
+        <a href="#quiz" class="nav-cta">Take Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Interactive Security Training</span>
+          <h2>Learn to Spot Phishing Attacks Before You Click</h2>
+          <p>
+            Over 80% of security incidents involve human interaction. This interactive module teaches you
+            how attackers craft deceptive emails, fake login pages, and social engineering pretexts—and
+            how to defend against them every day.
+          </p>
+          <div class="hero-actions">
+            <a href="#email-lab" class="btn btn-primary">Inspect a Phishing Email</a>
+            <a href="#quiz" class="btn btn-secondary">Jump to 10-Question Quiz</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Your Training Progress</h3>
+          <div class="stat-row">
+            <span>Modules Reviewed</span>
+            <strong id="modules-progress">0 / 5</strong>
+          </div>
+          <div class="progress-bar">
+            <div id="modules-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="stat-row">
+            <span>Best Quiz Score</span>
+            <strong id="best-score">Not attempted</strong>
+          </div>
+          <p class="muted small">
+            Mark each section as reviewed as you go, then test your skills in the interactive quiz.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Phishing Fundamentals -->
+    <section id="fundamentals" class="section container">
+      <div class="section-header">
+        <div>
+          <span class="step-label">Module 1</span>
+          <h2>Phishing Fundamentals</h2>
+        </div>
+        <button class="btn-mark" data-module="fundamentals">Mark Reviewed</button>
+      </div>
+      <p class="lead">
+        <strong>Phishing</strong> is a cyberattack where an attacker disguises themselves as a trustworthy
+        organization or person to trick victims into revealing sensitive data (passwords, OTPs, card numbers)
+        or installing malware.
+      </p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Why It Works</h3>
+          <p>Attackers exploit human psychology—urgency, fear, curiosity, or authority—to bypass rational verification.</p>
+        </article>
+        <article class="card">
+          <h3>Common Targets</h3>
+          <p>Corporate credentials, cloud/email accounts, banking logins, MFA recovery codes, and payroll portals.</p>
+        </article>
+        <article class="card">
+          <h3>Real-World Impact</h3>
+          <p>A single stolen credential can lead to account takeover, ransomware deployment, or Business Email Compromise (BEC).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Email Phishing Lab -->
+    <section id="email-lab" class="section container">
+      <div class="section-header">
+        <div>
+          <span class="step-label">Module 2 • Interactive Lab</span>
+          <h2>Email Phishing: Spot the 5 Red Flags</h2>
+        </div>
+        <button class="btn-mark" data-module="email-lab">Mark Reviewed</button>
+      </div>
+      <p class="lead">
+        Click each highlighted <span class="badge-inline">Red Flag</span> in this fictional phishing email to
+        inspect why it is suspicious.
+      </p>
+
+      <div class="lab-layout">
+        <div class="email-mockup">
+          <div class="email-meta">
+            <div>
+              <strong>From:</strong> IT Security Support
+              <button class="hotspot" data-flag="sender">&lt;support@micros0ft-verify-help.com&gt;</button>
+            </div>
+            <div><strong>To:</strong> employee@company.com</div>
+            <div>
+              <strong>Subject:</strong>
+              <button class="hotspot" data-flag="urgency">[URGENT] Account Suspension in 2 Hours — Action Required</button>
+            </div>
+          </div>
+          <div class="email-body">
+            <p><button class="hotspot" data-flag="greeting">Dear Valued User,</button></p>
+            <p>
+              We detected unusual sign-in activity on your corporate mailbox. Failure to verify your identity
+              within 2 hours will result in permanent account termination.
+            </p>
+            <p>
+              <button class="hotspot" data-flag="link">Click here to Verify Account Now (https://login-microsoft-secure.example-verify.net/auth)</button>
+            </p>
+            <p>
+              Alternatively, open the attached security form:
+              <button class="hotspot" data-flag="attachment">Security_Update_Form.html</button>
+            </p>
+            <p>Thank you,<br />Corporate IT Helpdesk</p>
+          </div>
+        </div>
+
+        <aside class="inspector-panel" id="email-inspector">
+          <h3>Red Flag Inspector</h3>
+          <p id="inspector-text" class="muted">
+            Select any highlighted element in the email to see the security analysis.
+          </p>
+          <div class="flag-counter">
+            Inspected: <strong id="flags-found">0 / 5</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. Fake Websites & Suspicious Links -->
+    <section id="urls" class="section container">
+      <div class="section-header">
+        <div>
+          <span class="step-label">Module 3</span>
+          <h2>Fake Websites &amp; Suspicious URLs</h2>
+        </div>
+        <button class="btn-mark" data-module="urls">Mark Reviewed</button>
+      </div>
+      <p class="lead">
+        Always read a URL from right to left before the first single slash (<code>/</code>). The real domain is
+        immediately before the first <code>/</code>.
+      </p>
+
+      <div class="url-anatomy card">
+        <h3>Anatomy of a Lookalike URL</h3>
+        <code class="url-display">
+          <span class="url-part safe">https://</span><span class="url-part trap">accounts.google.com</span>.<span class="url-part danger">login-verify-portal.xyz</span>/signin
+        </code>
+        <p class="muted">
+          Even though <code>https://</code> and <code>accounts.google.com</code> appear at the start, the actual
+          registered domain is <strong>login-verify-portal.xyz</strong>—controlled by the attacker.
+        </p>
+      </div>
+
+      <div class="card-grid" id="url-drill-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 4. Social Engineering Techniques -->
+    <section id="social-eng" class="section container">
+      <div class="section-header">
+        <div>
+          <span class="step-label">Module 4</span>
+          <h2>Social Engineering Techniques</h2>
+        </div>
+        <button class="btn-mark" data-module="social-eng">Mark Reviewed</button>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Spear Phishing</h3>
+          <p>Targeted attacks tailored using your name, role, or recent projects gathered from LinkedIn or company sites.</p>
+        </article>
+        <article class="card">
+          <h3>Smishing &amp; Vishing</h3>
+          <p>Phishing via SMS text messages (delivery fees, bank alerts) or voice calls pretending to be tech support or fraud teams.</p>
+        </article>
+        <article class="card">
+          <h3>Pretexting</h3>
+          <p>Fabricating a believable scenario—like an auditor or new vendor—to persuade staff to bypass normal verification.</p>
+        </article>
+        <article class="card">
+          <h3>Business Email Compromise (BEC)</h3>
+          <p>Impersonating an executive or supplier to request urgent wire transfers or gift card purchases.</p>
+        </article>
+        <article class="card">
+          <h3>Baiting</h3>
+          <p>Offering something enticing—such as free software, leaked files, or an unlabeled USB drive—to trigger malware execution.</p>
+        </article>
+        <article class="card">
+          <h3>MFA Fatigue (Prompt Bombing)</h3>
+          <p>Flooding your phone with push approval requests hoping you tap "Approve" just to stop the notifications.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Prevention, Passwords & MFA -->
+    <section id="prevention" class="section container">
+      <div class="section-header">
+        <div>
+          <span class="step-label">Module 5</span>
+          <h2>Prevention, Passwords &amp; MFA Best Practices</h2>
+        </div>
+        <button class="btn-mark" data-module="prevention">Mark Reviewed</button>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Safe Browsing &amp; Verification</h3>
+          <ul class="checklist">
+            <li>Navigate to sensitive sites via bookmarks, never email links.</li>
+            <li>Verify urgent payment or password requests through a second channel (e.g. official phone number).</li>
+            <li>Hover over links to inspect the real destination domain before clicking.</li>
+            <li>Report suspicious emails to your security team immediately.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Password &amp; MFA Hygiene</h3>
+          <ul class="checklist">
+            <li>Use unique, long passphrases (14+ characters) stored in a password manager.</li>
+            <li>Password managers will <strong>not</strong> autofill on lookalike phishing domains—use that as a built-in warning!</li>
+            <li>Enable Multi-Factor Authentication (MFA); prefer FIDO2/Passkeys or authenticator apps over SMS.</li>
+            <li>Never approve an unexpected MFA push notification.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quiz -->
+    <section id="quiz" class="section container">
+      <div class="section-header">
+        <div>
+          <span class="step-label">Final Assessment</span>
+          <h2>Interactive Phishing Awareness Quiz</h2>
+        </div>
+        <button id="restart-quiz-btn" class="btn btn-secondary">Restart Quiz</button>
+      </div>
+
+      <div id="quiz-container" class="quiz-card">
+        <div class="quiz-top">
+          <span id="quiz-progress">Question 1 of 10</span>
+          <span id="quiz-live-score">Score: 0</span>
+        </div>
+        <h3 id="quiz-question">Loading question...</h3>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+        <div class="quiz-actions">
+          <button id="next-question-btn" class="btn btn-primary hidden">Next Question</button>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="quiz-card hidden">
+        <h3>Quiz Complete!</h3>
+        <p class="final-score" id="final-score-text"></p>
+        <p id="final-score-message"></p>
+        <button id="retake-quiz-btn" class="btn btn-primary">Retake Quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CodeAlpha Cyber Security Internship • Project 2: Phishing Awareness Training</p>
+    </div>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
