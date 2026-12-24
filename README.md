@@ -38,6 +38,12 @@ CodeAlpha_PhishingAwareness/
 └── README.md
 ```
 
+## Screenshots & Browser Verification
+
+Verified interactive walkthrough in browser (`0` console errors): Module progress updated to `2/5` (`40%`), all `5/5` email red-flag hotspots inspected, all `3/3` URL checks answered correctly, and quiz Question 1 → Question 2 score tracking confirmed.
+
+![PhishGuard Academy Interactive Quiz](screenshots/quiz_demo.png)
+
 ## Running Locally
 
 ```bash
