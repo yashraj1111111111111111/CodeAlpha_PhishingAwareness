@@ -76,21 +76,37 @@ function setupModuleButtons() {
   });
 }
 
+function setStrongMessage(container, title, body, useLineBreaks = false) {
+  container.textContent = "";
+  const strong = document.createElement("strong");
+  strong.textContent = title;
+  container.appendChild(strong);
+  if (useLineBreaks) {
+    container.appendChild(document.createElement("br"));
+    container.appendChild(document.createElement("br"));
+    container.appendChild(document.createTextNode(body));
+  } else {
+    container.appendChild(document.createTextNode(` ${body}`));
+  }
+}
+
 function setupEmailLab() {
   const inspectorText = document.getElementById("inspector-text");
   const flagsFound = document.getElementById("flags-found");
 
   document.querySelectorAll(".hotspot").forEach((btn) => {
+    btn.setAttribute("aria-pressed", "false");
     btn.addEventListener("click", () => {
       const key = btn.dataset.flag;
       const info = EMAIL_RED_FLAGS[key];
       if (!info) return;
 
       btn.classList.add("inspected");
+      btn.setAttribute("aria-pressed", "true");
       state.inspectedFlags.add(key);
       flagsFound.textContent = `${state.inspectedFlags.size} / ${Object.keys(EMAIL_RED_FLAGS).length}`;
       inspectorText.classList.remove("muted");
-      inspectorText.innerHTML = `<strong>${info.title}</strong><br><br>${info.detail}`;
+      setStrongMessage(inspectorText, info.title, info.detail, true);
     });
   });
 }
@@ -100,17 +116,33 @@ function setupUrlDrills() {
   URL_DRILLS.forEach((drill, idx) => {
     const card = document.createElement("article");
     card.className = "card";
-    card.innerHTML = `
-      <h3>URL Check #${idx + 1}</h3>
-      <code class="url-display">${drill.url}</code>
-      <div>
-        <button class="btn btn-secondary url-check-btn" data-guess="safe">Legitimate</button>
-        <button class="btn btn-secondary url-check-btn" data-guess="phish">Phishing</button>
-      </div>
-      <p class="muted small url-feedback" style="margin-top: 0.75rem;"></p>
-    `;
-    const feedback = card.querySelector(".url-feedback");
-    card.querySelectorAll(".url-check-btn").forEach((btn) => {
+
+    const heading = document.createElement("h3");
+    heading.textContent = `URL Check #${idx + 1}`;
+
+    const code = document.createElement("code");
+    code.className = "url-display";
+    code.textContent = drill.url;
+
+    const btnRow = document.createElement("div");
+    const safeBtn = document.createElement("button");
+    safeBtn.className = "btn btn-secondary url-check-btn";
+    safeBtn.dataset.guess = "safe";
+    safeBtn.textContent = "Legitimate";
+
+    const phishBtn = document.createElement("button");
+    phishBtn.className = "btn btn-secondary url-check-btn";
+    phishBtn.dataset.guess = "phish";
+    phishBtn.textContent = "Phishing";
+    btnRow.append(safeBtn, phishBtn);
+
+    const feedback = document.createElement("p");
+    feedback.className = "muted small url-feedback";
+    feedback.style.marginTop = "0.75rem";
+
+    card.append(heading, code, btnRow, feedback);
+
+    [safeBtn, phishBtn].forEach((btn) => {
       btn.addEventListener("click", () => {
         const guessedPhish = btn.dataset.guess === "phish";
         const isCorrect = guessedPhish === drill.isPhishing;
@@ -131,7 +163,7 @@ function renderQuestion() {
   document.getElementById("quiz-question").textContent = q.question;
 
   const optionsEl = document.getElementById("quiz-options");
-  optionsEl.innerHTML = "";
+  optionsEl.textContent = "";
   const feedbackEl = document.getElementById("quiz-feedback");
   feedbackEl.classList.add("hidden");
   feedbackEl.textContent = "";
@@ -172,7 +204,7 @@ function handleAnswer(selectedIndex) {
 
   document.getElementById("quiz-live-score").textContent = `Score: ${state.score}`;
   const feedbackEl = document.getElementById("quiz-feedback");
-  feedbackEl.innerHTML = `<strong>${isCorrect ? "Correct!" : "Incorrect."}</strong> ${q.explanation}`;
+  setStrongMessage(feedbackEl, isCorrect ? "Correct!" : "Incorrect.", q.explanation, false);
   feedbackEl.classList.remove("hidden");
   document.getElementById("next-question-btn").classList.remove("hidden");
 }
