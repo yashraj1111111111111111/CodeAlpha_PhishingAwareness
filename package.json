@@ -1,6 +1,7 @@
 {
   "name": "codealpha-phishing-awareness",
   "version": "1.0.0",
+  "type": "module",
   "description": "Interactive Phishing Awareness & Social Engineering Training Module for CodeAlpha Cyber Security Internship",
   "scripts": {
     "start": "python3 -m http.server 8080"
